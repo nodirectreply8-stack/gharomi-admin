@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>GHAROMI Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f3;font-family:Arial,sans-serif;color:#171717}
+header{background:#171717;color:white;padding:18px;font-weight:bold;font-size:22px}
+.sub{font-size:11px;color:#bbb;margin-top:4px}
+main{max-width:760px;margin:auto;padding:16px}
+.banner{background:#fff1d6;padding:13px;border-radius:12px;font-size:12px;margin-bottom:15px}
+h2{margin:12px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat,.order{background:white;border:1px solid #e8e7e2;border-radius:13px;padding:14px}
+.stat small{color:#777}
+.stat strong{display:block;font-size:25px;margin-top:6px}
+.toolbar{display:flex;gap:8px;margin:16px 0}
+input,select{padding:12px;border:1px solid #ddd;border-radius:9px;min-width:0}
+input{flex:1}
+.order{margin-bottom:12px;padding:0;overflow:hidden}
+.top{padding:13px;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.details{padding:13px;font-size:13px;line-height:1.7}
+.status{font-size:11px;background:#fff1d6;padding:6px 9px;border-radius:20px;height:max-content}
+.paid{background:#e6f4ec;color:#18794e}
+button{padding:10px 13px;border:0;border-radius:9px;background:#171717;color:white;font-weight:bold}
+.actions{padding:0 13px 13px;display:flex;gap:8px}
+footer{text-align:center;color:#888;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>GHAROMI <div class="sub">KITCHEN ESSENTIALS · OWNER APP</div></header>
+<main>
+<div class="banner"><b>DEMO MODE</b><br>Sample orders only. Real customer orders are not connected yet.</div>
+<h2>Dashboard</h2>
+<div class="stats">
+<div class="stat"><small>Total Orders</small><strong id="total">6</strong></div>
+<div class="stat"><small>Paid Orders</small><strong id="paid">2</strong></div>
+<div class="stat"><small>Unpaid Orders</small><strong id="unpaid">4</strong></div>
+<div class="stat"><small>Demo Sales</small><strong>₹438</strong></div>
+</div>
+<div class="toolbar">
+<input id="search" placeholder="Search customer or phone">
+<select id="filter">
+<option value="all">All Orders</option>
+<option value="PAID">Paid</option>
+<option value="UNPAID">Unpaid</option>
+</select>
+</div>
+<div id="orders"></div>
+<footer>GHAROMI ADMIN · DEMO BUILD</footer>
+</main>
+<script>
+const data=[
+{id:"GH1026",name:"Rahul Sharma",phone:"9876543210",qty:1,total:219,pay:"UNPAID",address:"Najafgarh, New Delhi"},
+{id:"GH1025",name:"Priya Verma",phone:"9811122233",qty:1,total:219,pay:"PAID",address:"Dwarka, New Delhi"},
+{id:"GH1024",name:"Aman Kumar",phone:"9899001122",qty:2,total:438,pay:"UNPAID",address:"Uttam Nagar, New Delhi"},
+{id:"GH1023",name:"Neha Singh",phone:"9910012345",qty:1,total:219,pay:"UNPAID",address:"Janakpuri, New Delhi"},
+{id:"GH1022",name:"Vikas Yadav",phone:"9877012345",qty:1,total:219,pay:"PAID",address:"Palam, New Delhi"},
+{id:"GH1021",name:"Sana Khan",phone:"9899112233",qty:1,total:219,pay:"UNPAID",address:"Tilak Nagar, New Delhi"}
+];
+const el=id=>document.getElementById(id);
+function render(){
+let q=el("search").value.toLowerCase();
+let f=el("filter").value;
+let rows=data.filter(o=>(f==="all"||o.pay===f)&&
+(o.name+o.phone+o.id).toLowerCase().includes(q));
+el("orders").innerHTML=rows.map(o=>`
+<div class="order">
+<div class="top"><b>${o.name}<br><small>${o.id}</small></b>
+<span class="status ${o.pay==="PAID"?"paid":""}">${o.pay}</span></div>
+<div class="details">
+<b>₹${o.total}</b><br>
+Turbo Flex 360 × ${o.qty}<br>
+Phone: ${o.phone}<br>
+Address: ${o.address}
+</div>
+<div class="actions">
+<button onclick="location.href='https://wa.me/91${o.phone}'">WhatsApp</button>
+<button onclick="alert('Demo order only')">View Order</button>
+</div>
+</div>`).join("")||"No orders found";
+}
+el("search").addEventListener("input",render);
+el("filter").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
